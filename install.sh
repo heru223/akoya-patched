@@ -380,31 +380,8 @@ else
         pool_port="$DEFAULT_POOL_PORT"
         use_tls="1"
 
-        if [[ -t 0 ]] || [[ -e /dev/tty ]]; then
-            read -rp "  Your Pearl wallet address: " wallet_address </dev/tty
-            while [[ -z "$wallet_address" ]]; do
-                echo -e "  ${RED}Wallet address cannot be empty.${RESET}"
-                read -rp "  Your Pearl wallet address: " wallet_address </dev/tty
-            done
+        
 
-            read -rp "  Worker name [$DEFAULT_WORKER_NAME]: " worker_name </dev/tty
-            worker_name="${worker_name:-$DEFAULT_WORKER_NAME}"
-
-            default_pool="${DEFAULT_POOL_HOST}:${DEFAULT_POOL_PORT}"
-            read -rp "  Pool server [$default_pool]: " pool_url </dev/tty
-            pool_url="${pool_url:-$default_pool}"
-            pool_host="${pool_url%%:*}"
-            pool_port="${pool_url##*:}"
-            [[ "$pool_host" == "$pool_port" ]] && pool_port="$DEFAULT_POOL_PORT"
-            use_tls="1"
-        else
-            wallet_address="YOUR_WALLET_ADDRESS_HERE"
-            worker_name="$DEFAULT_WORKER_NAME"
-            pool_host="$DEFAULT_POOL_HOST"
-            pool_port="$DEFAULT_POOL_PORT"
-            use_tls="1"
-            warn "Non-interactive mode — edit $ENV_FILE before starting."
-        fi
     fi
 
     write_env_file "$wallet_address" "$worker_name" "$pool_host" "$pool_port" "$use_tls"
